@@ -134,32 +134,46 @@ select.f{width:100%;padding:12px;font-size:19px;border:2px solid var(--line);bor
 /* ====== Daten & Texte ====== */
 var CATS={
  'in':[
-  {id:'medjool',i:'🌴',de:'Medjool Datteln',ar:'تمر مجهول'},
-  {id:'saidi',i:'🌰',de:'Saidi Datteln',ar:'تمر سعيدي'},
+  {id:'medjool',i:'🌴',de:'Medjool',ar:'تمر مجهول'},
+  {id:'saidi',i:'🌰',de:'Saidi',ar:'تمر سعيدي'},
   {id:'oliven',i:'🫒',de:'Oliven',ar:'زيتون'},
   {id:'olivenoel',i:'🍶',de:'Olivenöl',ar:'زيت الزيتون'},
-  {id:'kuehe',i:'🐄',de:'Kühe',ar:'أبقار'},
-  {id:'ziegen',i:'🐐',de:'Ziegen',ar:'ماعز'},
-  {id:'touristen',i:'🧳',de:'Arbeit mit Touristen',ar:'العمل مع السياح'}
+  {id:'ableger_medjool',i:'🪴',de:'Verkauf Medjool-Ableger',ar:'بيع فسائل المجهول'},
+  {id:'ableger_saidi',i:'🪴',de:'Verkauf Saidi-Ableger',ar:'بيع فسائل السعيدي'}
  ],
  'out':[
-  {id:'traktor_gross',i:'🚜',de:'Großer Traktor',ar:'الجرار الكبير'},
-  {id:'traktor_klein',i:'🚜',de:'Kleiner Traktor',ar:'الجرار الصغير'},
-  {id:'brunnen',i:'💧',de:'Brunnen',ar:'البئر'},
-  {id:'verrohrung',i:'🔧',de:'Verrohrung',ar:'المواسير'},
-  {id:'pv',i:'☀️',de:'Photovoltaik',ar:'الطاقة الشمسية'},
-  {id:'maschinen',i:'⚙️',de:'Maschinen',ar:'الماكينات'},
-  {id:'betrieb_masch',i:'🛠️',de:'Betrieb Maschinen',ar:'تشغيل الماكينات'},
   {id:'loehne',i:'👷',de:'Löhne',ar:'الأجور'},
-  {id:'benzin',i:'⛽',de:'Benzin',ar:'البنزين'},
-  {id:'gebaeude',i:'🏠',de:'Gebäude',ar:'المباني'},
-  {id:'kunstduenger',i:'🧪',de:'Kunstdünger',ar:'السماد الكيماوي'},
-  {id:'duenger_org',i:'🐔',de:'Dünger Hühner/Kuh',ar:'سماد دجاج / بقر'},
-  {id:'pflanzenschutz',i:'🧴',de:'Pflanzenschutz/Gift',ar:'المبيدات'},
-  {id:'tierkauf',i:'🛒',de:'Kauf Kühe, Ziegen, …',ar:'شراء أبقار وماعز وغيرها'},
-  {id:'futter',i:'🌾',de:'Futter',ar:'العلف'},
-  {id:'tierarzt',i:'🩺',de:'Tierarzt',ar:'الطبيب البيطري'},
+  {id:'saat_pflanz_ernte',i:'🌱',de:'Saatgut / Pflanzung / Ernte',ar:'البذور / الزراعة / الحصاد'},
+  {id:'duenger_schutz',i:'🧪',de:'Dünger und Pflanzenschutz',ar:'الأسمدة والمبيدات'},
+  {id:'bewaesserung',i:'💧',de:'Anlage Bewässerung',ar:'منظومة الري'},
+  {id:'fahrzeuge',i:'🚜',de:'Fahrzeuge / Maschinen / Betriebsmittel',ar:'المركبات / الماكينات / مستلزمات التشغيل'},
+  {id:'investition',i:'🏗️',de:'Investition',ar:'استثمار'},
   {id:'sonstiges',i:'📦',de:'Sonstiges',ar:'أخرى'}
+ ]
+};
+/* Frühere Kategorien (Version 1.0): nur zur Anzeige bereits erfasster Einträge, nicht mehr wählbar */
+var LEGACY={
+ 'in':[
+  {id:'kuehe',i:'🐄',de:'Kühe (alt)',ar:'أبقار (قديم)'},
+  {id:'ziegen',i:'🐐',de:'Ziegen (alt)',ar:'ماعز (قديم)'},
+  {id:'touristen',i:'🧳',de:'Arbeit mit Touristen (alt)',ar:'العمل مع السياح (قديم)'}
+ ],
+ 'out':[
+  {id:'traktor_gross',i:'🚜',de:'Großer Traktor (alt)',ar:'الجرار الكبير (قديم)'},
+  {id:'traktor_klein',i:'🚜',de:'Kleiner Traktor (alt)',ar:'الجرار الصغير (قديم)'},
+  {id:'brunnen',i:'💧',de:'Brunnen (alt)',ar:'البئر (قديم)'},
+  {id:'verrohrung',i:'🔧',de:'Verrohrung (alt)',ar:'المواسير (قديم)'},
+  {id:'pv',i:'☀️',de:'Photovoltaik (alt)',ar:'الطاقة الشمسية (قديم)'},
+  {id:'maschinen',i:'⚙️',de:'Maschinen (alt)',ar:'الماكينات (قديم)'},
+  {id:'betrieb_masch',i:'🛠️',de:'Betrieb Maschinen (alt)',ar:'تشغيل الماكينات (قديم)'},
+  {id:'benzin',i:'⛽',de:'Benzin (alt)',ar:'البنزين (قديم)'},
+  {id:'gebaeude',i:'🏠',de:'Gebäude (alt)',ar:'المباني (قديم)'},
+  {id:'kunstduenger',i:'🧪',de:'Kunstdünger (alt)',ar:'السماد الكيماوي (قديم)'},
+  {id:'duenger_org',i:'🐔',de:'Dünger Hühner/Kuh (alt)',ar:'سماد دجاج / بقر (قديم)'},
+  {id:'pflanzenschutz',i:'🧴',de:'Pflanzenschutz/Gift (alt)',ar:'المبيدات (قديم)'},
+  {id:'tierkauf',i:'🛒',de:'Kauf Tiere (alt)',ar:'شراء حيوانات (قديم)'},
+  {id:'futter',i:'🌾',de:'Futter (alt)',ar:'العلف (قديم)'},
+  {id:'tierarzt',i:'🩺',de:'Tierarzt (alt)',ar:'الطبيب البيطري (قديم)'}
  ]
 };
 var T={
@@ -200,7 +214,7 @@ var T={
   saveFail:'تعذّر الحفظ على هذا الجهاز!',pasteHere:'الصق النص هنا',paste:'استرجاع من نص',
   version:'الإصدار'}
 };
-var LS_KEY='farmkasse.v1', APP_VERSION='1.0';
+var LS_KEY='farmkasse.v1', APP_VERSION='1.1';
 var mem=null;
 function load(){
   try{var r=localStorage.getItem(LS_KEY); if(r){var d=JSON.parse(r); if(d&&d.entries) return d;}}catch(e){}
@@ -221,7 +235,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function pad(n){return (n<10?'0':'')+n;}
 function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
-function catOf(type,id){var a=CATS[type];for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return {id:id,i:'❔',de:id,ar:id};}
+function catOf(type,id){var l=[CATS[type],LEGACY[type]];for(var k=0;k<2;k++){for(var i=0;i<l[k].length;i++)if(l[k][i].id===id)return l[k][i];}return {id:id,i:'❔',de:id,ar:id};}
 function catName(c){return c[lang];}
 function fmtNum(n){
   return new Intl.NumberFormat(lang==='de'?'de-DE':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);

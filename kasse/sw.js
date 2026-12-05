@@ -1,6 +1,6 @@
 // Farm-Kasse – Service Worker (offline-first)
 // Bei jeder neuen App-Version VERSION hochzählen, damit die Geräte aktualisieren.
-const VERSION = 'kasse-v1';
+const VERSION = 'kasse-v2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
